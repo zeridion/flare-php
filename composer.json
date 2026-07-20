@@ -1,0 +1,38 @@
+{
+    "name": "zeridion/flare",
+    "description": "Official PHP SDK for the Zeridion Flare managed background-jobs API",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://docs.zeridion.com/flare",
+    "support": {
+        "source": "https://github.com/zeridion/zeridion",
+        "docs": "https://docs.zeridion.com/flare"
+    },
+    "require": {
+        "php": ">=8.2",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "suggest": {
+        "ext-pcntl": "Enables background heartbeats and graceful (SIGTERM) shutdown in the worker runtime. Without it the worker still runs in a degraded mode (coarse liveness, no preemptive cancel).",
+        "ext-posix": "Used alongside ext-pcntl for worker process control."
+    },
+    "bin": [
+        "bin/flare-work"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Zeridion\\Flare\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zeridion\\Flare\\Tests\\": "tests/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
